@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindLM · A* + 脑图 语言理解模型</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--border:#30363d;--txt:#e6edf3;--dim:#8b949e;
+--green:#3fb950;--red:#f85149;--blue:#58a6ff;--purple:#bc8cff;--yellow:#d29922}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"PingFang SC","Microsoft YaHei",sans-serif;height:100vh;display:flex;flex-direction:column}
+header{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:14px;background:var(--panel)}
+header h1{font-size:17px}
+header .tag{font-size:12px;color:var(--dim);border:1px solid var(--border);border-radius:20px;padding:2px 10px}
+#stats{margin-left:auto;font-size:12px;color:var(--dim)}
+main{flex:1;display:flex;min-height:0}
+#left{width:46%;display:flex;flex-direction:column;border-right:1px solid var(--border)}
+#chat{flex:1;overflow-y:auto;padding:16px}
+.msg{margin-bottom:14px;max-width:92%}
+.msg.user{margin-left:auto}
+.bubble{padding:10px 14px;border-radius:12px;line-height:1.65;font-size:14px;white-space:pre-wrap;word-break:break-all}
+.user .bubble{background:#1f6feb;color:#fff;border-bottom-right-radius:3px}
+.ai .bubble{background:var(--panel);border:1px solid var(--border);border-bottom-left-radius:3px}
+.steps{margin-top:8px;font-size:12px}
+details.step{background:var(--panel);border:1px solid var(--border);border-radius:8px;margin:6px 0;overflow:hidden}
+details.step summary{cursor:pointer;padding:7px 12px;color:var(--blue);font-weight:600}
+details.step .body{padding:6px 12px 10px;color:var(--dim)}
+.tok{display:inline-block;margin:3px;padding:3px 8px;border-radius:6px;border:1px solid var(--border);font-size:12px}
+.tok.known{border-color:var(--green);color:var(--green)}
+.tok.unknown{border-color:var(--red);color:var(--red)}
+.tok small{color:var(--dim);margin-left:4px}
+.chain{color:var(--purple);font-family:monospace}
+.trace td{padding:2px 8px;border-bottom:1px solid var(--border);font-family:monospace;font-size:11px;color:var(--dim)}
+#inputbar{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border);background:var(--panel)}
+#inp{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--txt);padding:10px 12px;font-size:14px;outline:none}
+#inp:focus{border-color:var(--blue)}
+button{background:#238636;color:#fff;border:none;border-radius:8px;padding:0 18px;font-size:14px;cursor:pointer}
+button:hover{filter:brightness(1.15)}
+button.ghost{background:transparent;border:1px solid var(--border);color:var(--dim);font-size:12px;padding:4px 10px}
+#right{flex:1;display:flex;flex-direction:column;min-width:0}
+#rhead{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--panel);font-size:13px}
+#legend{margin-left:auto;display:flex;gap:12px;font-size:11px;color:var(--dim)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+#canvasWrap{flex:1;position:relative;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+.node circle{cursor:pointer;stroke-width:1.5}
+.node text{font-size:11px;fill:var(--txt);pointer-events:none;text-anchor:middle}
+.link{stroke:#30363d;stroke-opacity:.7}
+.link.chain{stroke:var(--purple);stroke-opacity:.9}
+#tip{position:absolute;display:none;background:#1c2128;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:12px;max-width:280px;pointer-events:none;line-height:1.6;z-index:9}
+#tip b{color:var(--blue)}
+.thinking{color:var(--yellow);font-size:13px;padding:8px 16px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧠 MindLM</h1>
+  <span class="tag">A* 搜索</span><span class="tag">脑图记忆</span><span class="tag">联网查词</span>
+  <div id="stats"></div>
+</header>
+<main>
+  <section id="left">
+    <div id="chat"></div>
+    <div id="inputbar">
+      <input id="inp" placeholder="对我说一句话，例如：量子纠缠导致熵增" autocomplete="off">
+      <button id="send">发送</button>
+    </div>
+  </section>
+  <section id="right">
+    <div id="rhead">
+      实时脑图
+      <button class="ghost" onclick="resetBrain()">清空大脑</button>
+      <div id="legend">
+        <span><span class="dot" style="background:var(--green)"></span>已理解</span>
+        <span><span class="dot" style="background:var(--red)"></span>未理解</span>
+        <span><span class="dot" style="background:var(--blue)"></span>句子节点</span>
+        <span><span class="dot" style="background:var(--purple)"></span>A*解释链</span>
+      </div>
+    </div>
+    <div id="canvasWrap"><svg id="svg"></svg><div id="tip"></div></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+const chat=document.getElementById('chat'), inp=document.getElementById('inp');
+let sim=null; // d3 simulation
+
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function addUser(t){chat.appendChild(el(`<div class="msg user"><div class="bubble">${esc(t)}</div></div>`));chat.scrollTop=1e9}
+function addThinking(){const d=el('<div class="thinking">🤔 正在分词 → 检查理解 → A* 搜索中…</div>');chat.appendChild(d);chat.scrollTop=1e9;return d}
+
+function renderAI(rec){
+  let h=`<div class="msg ai"><div class="bubble">${esc(rec.answer)}</div><div class="steps">`;
+  // step1 tokens
+  const s1=rec.steps[0], s2=rec.steps[1], s3=rec.steps[2];
+  h+=`<details class="step" open><summary>① 分析句子</summary><div class="body">`;
+  for(const t of s1.tokens){h+=`<span class="tok ${t.known?'known':'unknown'}">${esc(t.word)}<small>${t.role}</small></span>`}
+  h+=`</div></details>`;
+  // step2 checks
+  h+=`<details class="step" open><summary>② 词语理解检查</summary><div class="body">`;
+  for(const c of s2.checks){
+    h+=c.understood
+      ?`<div>✅ <b>${esc(c.word)}</b> — ${esc(c.definition)} <small>(${esc(c.source)})</small></div>`
+      :`<div>❌ <b>${esc(c.word)}</b> — 不理解，需要查找</div>`;
+  }
+  if(!s2.checks.length)h+='（无实义词）';
+  h+=`</div></details>`;
+  // step3 A* results
+  if(s3.results.length){
+    h+=`<details class="step" open><summary>③ A* 理解搜索（含联网查找）</summary><div class="body">`;
+    for(const r of s3.results){
+      h+=`<div style="margin-bottom:10px">🔍 <b>${esc(r.word)}</b>：${r.found?'✅ 找到解释链':'⚠️ 未能理解'}`;
+      if(r.found){
+        h+=`<br>链：<span class="chain">${r.chain.map(esc).join(' → ')}</span>`;
+        h+=`<br>释义：${esc(r.definition)}`;
+        h+=`<br><small>来源 ${esc(r.source)}｜扩展 ${r.expanded} 节点｜耗时 ${r.elapsed_ms}ms${r.used_web?'｜🌐 已联网':''}</small>`;
+        h+=`<table class="trace"><tr><td>#</td><td>节点</td><td>g</td><td>h</td><td>f=g+h</td></tr>`;
+        for(const tr of r.trace)h+=`<tr><td>${tr.step}</td><td>${esc(tr.key)}</td><td>${tr.g}</td><td>${tr.h}</td><td>${tr.f}</td></tr>`;
+        h+=`</table>`;
+      }else{
+        h+=`<br><small>已扩展 ${r.expanded} 个候选节点仍未到达已知概念${r.used_web?'（已尝试联网）':'（离线或网络不可达）'}</small>`;
+      }
+      h+=`</div>`;
+    }
+    h+=`</div></details>`;
+  }else{
+    h+=`<details class="step"><summary>③ A* 搜索 — 跳过（所有词均已理解）</summary><div class="body">无需查找。</div></details>`;
+  }
+  h+='</div></div>';
+  chat.appendChild(el(h));chat.scrollTop=1e9;
+}
+
+async function send(){
+  const t=inp.value.trim(); if(!t)return;
+  inp.value=''; addUser(t);
+  const th=addThinking();
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+    const rec=await r.json(); th.remove(); renderAI(rec);
+    refreshBrain(); refreshStats();
+  }catch(e){th.textContent='⚠️ 请求失败：'+e; }
+}
+document.getElementById('send').onclick=send;
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+
+// ---------------- D3 脑图 ----------------
+async function refreshBrain(){
+  const g=await (await fetch('/api/brain')).json();
+  drawGraph(g);
+}
+async function refreshStats(){
+  const s=await (await fetch('/api/stats')).json();
+  document.getElementById('stats').textContent=
+   `脑图节点 ${s.total_nodes}｜已理解 ${s.known}｜词典 ${s.dict_size}｜对话 ${s.conversations}`;
+}
+function color(n){return n.kind==='sentence'?'var(--blue)':n.understood?'var(--green)':'var(--red)'}
+
+function drawGraph(data){
+  const wrap=document.getElementById('canvasWrap');
+  const W=wrap.clientWidth,H=wrap.clientHeight;
+  const svg=d3.select('#svg').attr('viewBox',[0,0,W,H]);
+  svg.selectAll('*').remove();
+  const nodes=data.nodes.slice(-220), keys=new Set(nodes.map(n=>n.id));
+  const links=data.edges.filter(e=>keys.has(e.source)&&keys.has(e.target)).slice(-500);
+  if(sim)sim.stop();
+  sim=d3.forceSimulation(nodes)
+    .force('link',d3.forceLink(links).id(d=>d.id).distance(l=>110-l.weight*20))
+    .force('charge',d3.forceManyBody().strength(-160))
+    .force('center',d3.forceCenter(W/2,H/2))
+    .force('collide',d3.forceCollide(26));
+  const lk=svg.append('g').selectAll('line').data(links).join('line')
+    .attr('class','link').attr('stroke-width',d=>Math.min(3,d.weight));
+  const nd=svg.append('g').selectAll('g').data(nodes).join('g').attr('class','node')
+    .call(d3.drag()
+      .on('start',(e,d)=>{if(!e.active)sim.alphaTarget(.2).restart();d.fx=d.x;d.fy=d.y})
+      .on('drag',(e,d)=>{d.fx=e.x;d.fy=e.y})
+      .on('end',(e,d)=>{if(!e.active)sim.alphaTarget(0);d.fx=d.fy=null}));
+  nd.append('circle')
+    .attr('r',d=>d.kind==='sentence'?10:(d.understood?7+Math.min(6,d.visits):7))
+    .attr('fill',d=>color(d)+'22').attr('stroke',d=>color(d));
+  nd.append('text').attr('dy',d=>d.kind==='sentence'?-14:-12).text(d=>d.id.length>8?d.id.slice(0,8)+'…':d.id);
+  const tip=document.getElementById('tip');
+  nd.on('mouseover',(ev,d)=>{
+     tip.style.display='block';
+     tip.innerHTML=`<b>${esc(d.id)}</b><br>${d.kind==='sentence'?'【句子节点】':d.understood?'✅ 已理解':'❌ 未理解'}`+
+       (d.definition?`<br>${esc(d.definition)}`:'')+
+       (d.source?`<br><span style="color:var(--dim)">来源: ${esc(d.source)}｜置信度 ${d.confidence}</span>`:'');
+  }).on('mousemove',ev=>{
+     const r=wrap.getBoundingClientRect();
+     tip.style.left=Math.min(ev.clientX-r.left+12,r.width-300)+'px';
+     tip.style.top=(ev.clientY-r.top+12)+'px';
+  }).on('mouseout',()=>tip.style.display='none');
+  sim.on('tick',()=>{
+    lk.attr('x1',d=>d.source.x).attr('y1',d=>d.source.y).attr('x2',d=>d.target.x).attr('y2',d=>d.target.y);
+    nd.attr('transform',d=>`translate(${d.x},${d.y})`);
+  });
+}
+async function resetBrain(){
+  if(!confirm('确定清空脑图（忘掉后天学到的一切）？'))return;
+  await fetch('/api/reset',{method:'POST'});
+  chat.innerHTML='';refreshBrain();refreshStats();
+}
+window.addEventListener('resize',()=>refreshBrain());
+refreshBrain();refreshStats();
+</script>
+</body>
+</html>
