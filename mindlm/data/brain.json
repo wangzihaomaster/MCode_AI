@@ -1,0 +1,949 @@
+{
+ "我": {
+  "key": "我",
+  "kind": "word",
+  "understood": true,
+  "definition": "第一人称代词，指说话的人自己",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {
+   "你好": 1.0
+  }
+ },
+ "你": {
+  "key": "你",
+  "kind": "word",
+  "understood": true,
+  "definition": "第二人称代词，指听话的人",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "他": {
+  "key": "他",
+  "kind": "word",
+  "understood": true,
+  "definition": "第三人称代词，指男性或泛指他人",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "她": {
+  "key": "她",
+  "kind": "word",
+  "understood": true,
+  "definition": "第三人称代词，指女性",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "它": {
+  "key": "它",
+  "kind": "word",
+  "understood": true,
+  "definition": "第三人称代词，指事物或动物",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "是": {
+  "key": "是",
+  "kind": "word",
+  "understood": true,
+  "definition": "表示判断或肯定的系动词",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "不": {
+  "key": "不",
+  "kind": "word",
+  "understood": true,
+  "definition": "表示否定的副词",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {
+   "典雅": 1.4
+  }
+ },
+ "的": {
+  "key": "的",
+  "kind": "word",
+  "understood": true,
+  "definition": "结构助词，用于修饰关系",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {
+   "你好": 2.0,
+   "原理": 2.0,
+   "漢語": 1.7
+  }
+ },
+ "了": {
+  "key": "了",
+  "kind": "word",
+  "understood": true,
+  "definition": "助词，表示动作完成",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "学习": {
+  "key": "学习",
+  "kind": "word",
+  "understood": true,
+  "definition": "通过阅读、听讲、实践等获得知识或技能的过程",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "语言": {
+  "key": "语言",
+  "kind": "word",
+  "understood": true,
+  "definition": "人类用来交流思想的符号系统，如汉语、英语",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "模型": {
+  "key": "模型",
+  "kind": "word",
+  "understood": true,
+  "definition": "对现实事物的简化表示；在AI中指从数据中学到的计算系统",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "机器": {
+  "key": "机器",
+  "kind": "word",
+  "understood": true,
+  "definition": "能完成特定工作的装置",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "人工智能": {
+  "key": "人工智能",
+  "kind": "word",
+  "understood": true,
+  "definition": "让计算机模拟人类智能的技术学科，英文 AI",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "算法": {
+  "key": "算法",
+  "kind": "word",
+  "understood": true,
+  "definition": "解决特定问题的一组明确步骤",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "搜索": {
+  "key": "搜索",
+  "kind": "word",
+  "understood": true,
+  "definition": "在大量候选中按规则寻找目标的过程",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "图": {
+  "key": "图",
+  "kind": "word",
+  "understood": true,
+  "definition": "由节点和边组成的数据结构，用来表示关系网络",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "启发式": {
+  "key": "启发式",
+  "kind": "word",
+  "understood": true,
+  "definition": "用经验规则近似最优解的策略，牺牲精确换速度",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "知识": {
+  "key": "知识",
+  "kind": "word",
+  "understood": true,
+  "definition": "经过加工、可指导行动的信息与理解的总和",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "理解": {
+  "key": "理解",
+  "kind": "word",
+  "understood": true,
+  "definition": "懂得事物的含义并能与其他已知概念建立联系",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "定义": {
+  "key": "定义",
+  "kind": "word",
+  "understood": true,
+  "definition": "对一个概念内涵的准确说明",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "词语": {
+  "key": "词语",
+  "kind": "word",
+  "understood": true,
+  "definition": "语言中最小的能够独立运用的单位",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "句子": {
+  "key": "句子",
+  "kind": "word",
+  "understood": true,
+  "definition": "能表达完整意思的语言单位",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "词典": {
+  "key": "词典",
+  "kind": "word",
+  "understood": true,
+  "definition": "按一定次序收录词语并加以解释的工具书",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "网络": {
+  "key": "网络",
+  "kind": "word",
+  "understood": true,
+  "definition": "互相连接形成的网状结构；也指互联网",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "互联网": {
+  "key": "互联网",
+  "kind": "word",
+  "understood": true,
+  "definition": "全球互联的计算机网络系统，可在其上查找信息",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "查询": {
+  "key": "查询",
+  "kind": "word",
+  "understood": true,
+  "definition": "按条件查找并获取信息",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "信息": {
+  "key": "信息",
+  "kind": "word",
+  "understood": true,
+  "definition": "可以传递、处理的数据与内容的总称",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "数据": {
+  "key": "数据",
+  "kind": "word",
+  "understood": true,
+  "definition": "对客观事物的记录，数字、文字、图像等",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "训练": {
+  "key": "训练",
+  "kind": "word",
+  "understood": true,
+  "definition": "用样本反复优化模型参数的过程",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "神经": {
+  "key": "神经",
+  "kind": "word",
+  "understood": true,
+  "definition": "传导兴奋的组织；神经网络是仿神经细胞的计算结构",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "大脑": {
+  "key": "大脑",
+  "kind": "word",
+  "understood": true,
+  "definition": "中枢神经主体，负责思维、记忆与感知；比喻思考核心",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "脑图": {
+  "key": "脑图",
+  "kind": "word",
+  "understood": true,
+  "definition": "又叫思维导图，把概念按层级和关联画成的树状/网状图",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "混乱": {
+  "key": "混乱",
+  "kind": "word",
+  "understood": true,
+  "definition": "没有秩序、杂乱无章的状态",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "程度": {
+  "key": "程度",
+  "kind": "word",
+  "understood": true,
+  "definition": "状况达到的水平或等级",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "熵": {
+  "key": "熵",
+  "kind": "word",
+  "understood": true,
+  "definition": "热力学与信息论概念：系统混乱程度的度量；熵越大越混乱",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "能量": {
+  "key": "能量",
+  "kind": "word",
+  "understood": true,
+  "definition": "做功的本领；物理量，单位焦耳",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "物理": {
+  "key": "物理",
+  "kind": "word",
+  "understood": true,
+  "definition": "研究物质运动一般规律的基础自然科学",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "数学": {
+  "key": "数学",
+  "kind": "word",
+  "understood": true,
+  "definition": "研究数量、结构、变化与空间的学科",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "概率": {
+  "key": "概率",
+  "kind": "word",
+  "understood": true,
+  "definition": "事件发生可能性大小的数值",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "系统": {
+  "key": "系统",
+  "kind": "word",
+  "understood": true,
+  "definition": "由相互作用的部分组成的统一整体",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "状态": {
+  "key": "状态",
+  "kind": "word",
+  "understood": true,
+  "definition": "事物在某一时刻的状况",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "成本": {
+  "key": "成本",
+  "kind": "word",
+  "understood": true,
+  "definition": "为达成某事所付出的代价",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "路径": {
+  "key": "路径",
+  "kind": "word",
+  "understood": true,
+  "definition": "从一处到另一处经过的路线；图中节点间的序列",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "目标": {
+  "key": "目标",
+  "kind": "word",
+  "understood": true,
+  "definition": "想要达到的目的或标准",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "起点": {
+  "key": "起点",
+  "kind": "word",
+  "understood": true,
+  "definition": "开始的地方；图中的初始节点",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "世界": {
+  "key": "世界",
+  "kind": "word",
+  "understood": true,
+  "definition": "全部事物的总和；人类生存的地球",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "自然": {
+  "key": "自然",
+  "kind": "word",
+  "understood": true,
+  "definition": "天然生成的、非人为的；大自然",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "科学": {
+  "key": "科学",
+  "kind": "word",
+  "understood": true,
+  "definition": "系统化整理过的知识体系及探究方法",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "技术": {
+  "key": "技术",
+  "kind": "word",
+  "understood": true,
+  "definition": "根据知识发明的方法与技能",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "工具": {
+  "key": "工具",
+  "kind": "word",
+  "understood": true,
+  "definition": "用来做事的器具；比喻借助的手段",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "交流": {
+  "key": "交流",
+  "kind": "word",
+  "understood": true,
+  "definition": "彼此之间沟通信息、思想",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "思想": {
+  "key": "思想",
+  "kind": "word",
+  "understood": true,
+  "definition": "思维活动产生的观念与想法",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "意义": {
+  "key": "意义",
+  "kind": "word",
+  "understood": true,
+  "definition": "语言或事物所包含的内容与价值",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "上下文": {
+  "key": "上下文",
+  "kind": "word",
+  "understood": true,
+  "definition": "词语前后相关的语言环境",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "语境": {
+  "key": "语境",
+  "kind": "word",
+  "understood": true,
+  "definition": "语言使用的具体环境和场合",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "语义": {
+  "key": "语义",
+  "kind": "word",
+  "understood": true,
+  "definition": "语言单位所包含的意义",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "语法": {
+  "key": "语法",
+  "kind": "word",
+  "understood": true,
+  "definition": "组词造句的结构规则",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "分词": {
+  "key": "分词",
+  "kind": "word",
+  "understood": true,
+  "definition": "把连续的字序列切分成有意义的词",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "名词": {
+  "key": "名词",
+  "kind": "word",
+  "understood": true,
+  "definition": "表示人、事物、地点或概念名称的词",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "动词": {
+  "key": "动词",
+  "kind": "word",
+  "understood": true,
+  "definition": "表示动作、行为或变化的词",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "形容词": {
+  "key": "形容词",
+  "kind": "word",
+  "understood": true,
+  "definition": "描述事物性质或状态的词",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "苹果": {
+  "key": "苹果",
+  "kind": "word",
+  "understood": true,
+  "definition": "一种常见的圆形水果，脆甜多汁",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "吃": {
+  "key": "吃",
+  "kind": "word",
+  "understood": true,
+  "definition": "把食物放进嘴里咬碎咽下",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "水": {
+  "key": "水",
+  "kind": "word",
+  "understood": true,
+  "definition": "无色无味的液体，生命之源",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "书": {
+  "key": "书",
+  "kind": "word",
+  "understood": true,
+  "definition": "装订成册供阅读的纸张出版物",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "看": {
+  "key": "看",
+  "kind": "word",
+  "understood": true,
+  "definition": "使视线接触人或物；阅读",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "天": {
+  "key": "天",
+  "kind": "word",
+  "understood": true,
+  "definition": "天空；也指一昼夜的时间",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "气": {
+  "key": "气",
+  "kind": "word",
+  "understood": true,
+  "definition": "气体；空气；气息",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "天气": {
+  "key": "天气",
+  "kind": "word",
+  "understood": true,
+  "definition": "某一地区短时间内的大气状况，如晴、雨、冷、暖",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "下雨": {
+  "key": "下雨",
+  "kind": "word",
+  "understood": true,
+  "definition": "空中水汽凝结成水滴落下的天气现象",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "今天": {
+  "key": "今天",
+  "kind": "word",
+  "understood": true,
+  "definition": "说话时的这一天",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "明天下雨": {
+  "key": "明天下雨",
+  "kind": "word",
+  "understood": true,
+  "definition": "明天的降水天气预报说法",
+  "source": "seed",
+  "confidence": 0.95,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "你好": {
+  "key": "你好",
+  "kind": "word",
+  "understood": true,
+  "definition": "向單一聽者的問候或打招呼",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.9,
+  "visits": 0,
+  "neighbors": {
+   "的": 2.0,
+   "我": 1.0
+  }
+ },
+ "熵增": {
+  "key": "熵增",
+  "kind": "word",
+  "understood": true,
+  "definition": "孤立系统熵永不减少的趋势",
+  "source": "user",
+  "confidence": 1.0,
+  "visits": 0,
+  "neighbors": {
+   "原理": 1.0
+  }
+ },
+ "原理": {
+  "key": "原理",
+  "kind": "word",
+  "understood": true,
+  "definition": "存在於某個系統中的一組法律、規則與基本前提。",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.9,
+  "visits": 0,
+  "neighbors": {
+   "的": 2.0,
+   "熵增": 1.0
+  }
+ },
+ "链": {
+  "key": "链",
+  "kind": "word",
+  "understood": true,
+  "definition": "漢語大字典（第一版）：第6卷第4206页第5字",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.9,
+  "visits": 0,
+  "neighbors": {
+   "漢語": 2.0,
+   "区块": 1.0,
+   "很": 1.0
+  }
+ },
+ "漢語": {
+  "key": "漢語",
+  "kind": "word",
+  "understood": true,
+  "definition": "漢朝人的文字語言",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.75,
+  "visits": 0,
+  "neighbors": {
+   "链": 2.0,
+   "的": 1.7
+  }
+ },
+ "区块": {
+  "key": "区块",
+  "kind": "word",
+  "understood": false,
+  "definition": "",
+  "source": "",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {
+   "链": 1.0
+  }
+ },
+ "很": {
+  "key": "很",
+  "kind": "word",
+  "understood": true,
+  "definition": "大漢和辭典：第10093字",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.9,
+  "visits": 0,
+  "neighbors": {
+   "链": 1.0,
+   "辭典": 2.0,
+   "神奇": 1.0
+  }
+ },
+ "大漢": {
+  "key": "大漢",
+  "kind": "word",
+  "understood": false,
+  "definition": "(閩南語) 身材高大",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "辭典": {
+  "key": "辭典",
+  "kind": "word",
+  "understood": true,
+  "definition": "文辭典雅。",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.75,
+  "visits": 0,
+  "neighbors": {
+   "很": 2.0,
+   "典雅": 1.7
+  }
+ },
+ "文辭": {
+  "key": "文辭",
+  "kind": "word",
+  "understood": false,
+  "definition": "diction; language; words",
+  "source": "web:https://en.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "典雅": {
+  "key": "典雅",
+  "kind": "word",
+  "understood": true,
+  "definition": "高雅而不鄙俗",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.6,
+  "visits": 0,
+  "neighbors": {
+   "辭典": 1.7,
+   "不": 1.4
+  }
+ },
+ "閩南語": {
+  "key": "閩南語",
+  "kind": "word",
+  "understood": false,
+  "definition": "一種通行於福建南部，廣東東部，海南，臺灣等地和菲律賓、馬來西亞、新加坡、印度尼西亞部分漳泉裔社群的語言／語言家族",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "神奇": {
+  "key": "神奇",
+  "kind": "word",
+  "understood": false,
+  "definition": "巧妙奇特",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.3,
+  "visits": 0,
+  "neighbors": {
+   "很": 1.0
+  }
+ },
+ "巧妙": {
+  "key": "巧妙",
+  "kind": "word",
+  "understood": false,
+  "definition": "精巧，熟练而高明",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "奇特": {
+  "key": "奇特",
+  "kind": "word",
+  "understood": false,
+  "definition": "奇特【きとく】",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "熟练": {
+  "key": "熟练",
+  "kind": "word",
+  "understood": false,
+  "definition": "规范字（简化字）：熟练（中国大陆、新加坡、马来西亚）",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "高明": {
+  "key": "高明",
+  "kind": "word",
+  "understood": false,
+  "definition": "规范字（简化字）：高明（中国大陆、新加坡、马来西亚）",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ },
+ "精巧": {
+  "key": "精巧",
+  "kind": "word",
+  "understood": false,
+  "definition": "精巧【せいこう】",
+  "source": "web:https://zh.wiktionary.org/w/api.php?action=query&prop=extrac",
+  "confidence": 0.0,
+  "visits": 0,
+  "neighbors": {}
+ }
+}
